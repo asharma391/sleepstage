@@ -1,0 +1,19 @@
+[project]
+name = "sleepstage"
+version = "0.1.0"
+description = "Sleep staging from one EEG channel, scored on people the model never saw, running in the browser"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "torch>=2.4", "scikit-learn>=1.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "onnx>=1.16", "onnxruntime>=1.18", "onnxscript>=0.1", "matplotlib>=3.8"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sleepstage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

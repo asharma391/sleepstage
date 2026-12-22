@@ -1,0 +1,38 @@
+:root { color-scheme: dark; --bg:#131a2b; --panel:#1b2438; --line:#33405c; --text:#e9ecf4; --dim:#a7b1c8; --lamp:#f0b45b; --tech:#7fa6e8; --bad:#ff9a8a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 32px; }
+h1 { font-size: 2.25rem; line-height: 1.1; margin: 0 0 8px; letter-spacing: -.02em; }
+h2 { font-size: 1.25rem; margin: 0; }
+h3 { font-size: 1rem; margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+p { max-width: 66ch; margin: 0 0 16px; }
+header p, figcaption, footer, #status { color: var(--dim); }
+section { margin-top: 32px; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button, .file { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--lamp); cursor: pointer; }
+button { background: var(--lamp); color: #1d1405; }
+button:disabled { opacity: .5; cursor: default; }
+.file { color: var(--lamp); position: relative; }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+button:focus-visible, .file:focus-within, #chart:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+#status.error { color: var(--bad); }
+figure { margin: 0; background: var(--panel); border-radius: 8px; padding: 16px; }
+#chart { height: 250px; touch-action: pan-y; }
+#chart svg { display: block; width: 100%; height: 100%; }
+figcaption { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: .875rem; margin-top: 8px; }
+figcaption i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 24px; margin-top: 24px; }
+canvas { width: 100%; height: 120px; display: block; }
+#probs { margin: 0; display: grid; grid-template-columns: 44px 1fr 44px; gap: 6px 8px; align-content: center; font-size: .875rem; font-variant-numeric: tabular-nums; }
+#probs dt { font-weight: 600; } #probs dd { margin: 0; } #probs dd:last-of-type, #probs .pct { text-align: right; }
+#probs .track { align-self: center; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+#probs .track b { display: block; height: 100%; background: var(--lamp); }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.summary dt { color: var(--dim); font-size: .875rem; } .summary dd { margin: 0; font-size: 1.375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; margin: 0 0 16px; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: var(--dim); font-size: .875rem; padding-bottom: 6px; }
+th, td { padding: 6px 20px 6px 0; text-align: left; border-bottom: 1px solid var(--line); }
+a { color: var(--lamp); }
+footer { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .875rem; }
+@media (max-width: 640px) { main { padding-top: 24px; } .detail { grid-template-columns: minmax(0, 1fr); } #chart { height: 200px; } figure { padding: 12px 8px; } }

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SleepStage: a night of sleep from one EEG channel</title>
+<meta name="description" content="Reads a night of raw EEG and labels every 30 seconds with a sleep stage, entirely in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23131a2b'/><path d='M2 5h3v5h3V7h3v5h3' fill='none' stroke='%23f0b45b' stroke-width='1.6'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>SleepStage</h1>
+    <p>Reads a night of raw EEG from one forehead channel and labels every 30 seconds with a sleep stage. The model runs in this page, so a recording you open never leaves your computer.</p>
+  </header>
+
+  <section aria-labelledby="night">
+    <div class="bar">
+      <h2 id="night">Sample night</h2>
+      <div class="actions">
+        <button id="sample" type="button">Run the sample night</button>
+        <label class="file">Open an EDF file<input id="file" type="file" accept=".edf"></label>
+      </div>
+    </div>
+    <p id="status" role="status">Loading the model…</p>
+    <figure>
+      <div id="chart" tabindex="0" role="img" aria-label="Hypnogram. Use the left and right arrow keys to move through the night."></div>
+      <figcaption id="legend"></figcaption>
+    </figure>
+    <div class="detail">
+      <div>
+        <h3 id="when">Epoch</h3>
+        <canvas id="wave" height="120"></canvas>
+      </div>
+      <dl id="probs"></dl>
+    </div>
+    <dl id="summary" class="summary"></dl>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How well it works</h2>
+    <p id="score"></p>
+    <table id="f1"><caption>F1 score by stage, all test nights together</caption></table>
+    <p>This is a student research project, not a medical device. It was trained on adults with no sleep medication and scored against one lab's technicians.</p>
+  </section>
+
+  <footer>
+    <a href="https://github.com/asharma391/sleepstage">Code on GitHub</a>
+    <span>Data: <a href="https://physionet.org/content/sleep-edfx/1.0.0/">Sleep-EDF Expanded</a>, PhysioNet, ODC-By 1.0</span>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
